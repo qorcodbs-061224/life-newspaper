@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인생신문</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=UnifrakturCook:wght@700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2118;--paper:#f6edd8;--paper2:#efe2c4;--bg:#fff3d3;--red:#d9452b;--mustard:#f3b63f;--teal:#2f9e8f;--white:#fffdf6;
+  --ui:'Jua','Noto Sans KR',system-ui,sans-serif;--serif:'Noto Serif KR','Nanum Myeongjo',Georgia,serif;--sans:'Noto Sans KR',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);background:radial-gradient(circle at 10% 14%,rgba(255,255,255,.6) 0 110px,transparent 112px),radial-gradient(circle at 92% 62%,rgba(255,255,255,.42) 0 150px,transparent 152px),radial-gradient(circle at 70% 6%,rgba(255,238,190,.8) 0 70px,transparent 72px),linear-gradient(160deg,#ffe1a0 0%,#ffcab0 52%,#ffe0a6 100%);background-attachment:fixed;overflow-x:hidden;min-height:100vh;line-height:1.55}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:3px solid var(--ink);display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{font-family:var(--ui);font-size:24px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.logo b{background:var(--red);color:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:0 8px;box-shadow:2px 2px 0 var(--ink);transform:rotate(-3deg);display:inline-block}
+.top .sp{flex:1}
+.tag{font-size:12px;font-weight:700;border:2px solid var(--ink);border-radius:99px;padding:3px 10px;background:var(--mustard);white-space:nowrap}
+.wrap{max-width:920px;margin:0 auto;padding:26px 16px 70px}
+.narrow{max-width:600px;margin:0 auto}
+.card{background:var(--white);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.btn{font-family:var(--ui);font-size:20px;border:3px solid var(--ink);border-radius:16px;padding:12px 24px;background:var(--mustard);box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.ghost{background:var(--white);font-size:17px;padding:9px 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{font-family:var(--ui);font-size:17px;border:2.5px solid var(--ink);border-radius:99px;padding:5px 16px;background:var(--white);box-shadow:2px 2px 0 var(--ink)}
+.chip.on{background:var(--teal);color:#fff}
+label.f{display:block;font-family:var(--ui);font-size:18px;margin:16px 0 6px}
+label.f small{font-family:var(--sans);font-size:12.5px;opacity:.65;margin-left:6px}
+input[type=text],textarea{width:100%;font:500 17px var(--sans);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:11px 14px;outline:none}
+input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(243,182,63,.55)}
+textarea{min-height:160px;resize:vertical;line-height:1.7}
+.h1{font-family:var(--ui);font-size:clamp(34px,7vw,54px);line-height:1.15;margin:10px 0 10px;text-align:center}
+.h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--mustard) 58%)}
+.lead{font-size:16.5px;opacity:.85;text-align:center;margin:0 0 22px}
+.center{text-align:center}
+.pp{width:60px;height:60px;border:3px solid var(--ink);border-radius:14px;background:var(--paper2);display:grid;place-items:center;overflow:hidden;font-size:26px;flex:none}
+.pp img{width:100%;height:100%;object-fit:cover}
+.prog{display:flex;gap:8px;justify-content:center;margin-bottom:16px}
+.prog i{width:46px;height:12px;border:2.5px solid var(--ink);border-radius:99px;background:var(--white)}
+.prog i.d{background:var(--teal)}.prog i.c{background:var(--mustard)}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.reporter{flex:none;width:80px;height:80px}
+.bubble{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:14px 18px;font-family:var(--ui);font-size:clamp(20px,3.6vw,26px);line-height:1.35;flex:1}
+.bubble:before{content:"";position:absolute;left:-14px;top:26px;width:20px;height:20px;background:var(--paper);border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.note{font-size:13.5px;margin:10px 2px 0;opacity:.75}
+.gen{text-align:center;padding:40px 22px}
+.press{font-size:72px;display:inline-block;animation:bob .7s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-12px) rotate(4deg)}}
+.gen h2{font-family:var(--ui);font-size:28px;margin:10px 0 4px}
+.bar{height:20px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;max-width:380px;margin:16px auto 8px}
+.bar i{display:block;height:100%;width:8%;background:repeating-linear-gradient(45deg,var(--mustard) 0 10px,#ffd36b 10px 20px);transition:width .6s}
+
+.paper{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink);padding:22px 26px 24px;font-family:var(--serif);overflow:hidden;
+  background-image:radial-gradient(rgba(120,90,40,.08) 1px,transparent 1.2px),linear-gradient(180deg,#f8f0dc,#f1e4c4);background-size:7px 7px,100% 100%}
+.mh-top{display:flex;justify-content:space-between;font:700 12px var(--sans);border-bottom:1.5px solid var(--ink);padding-bottom:5px;gap:8px}
+.mh{font-weight:900;font-size:clamp(40px,10vw,78px);text-align:center;line-height:1.05;margin:10px 0 4px;letter-spacing:-.02em}
+.mh-sub{display:flex;align-items:center;gap:12px;justify-content:center;font:700 13px var(--sans);border-top:4px double var(--ink);border-bottom:1.5px solid var(--ink);padding:5px 0;margin-bottom:16px;flex-wrap:wrap}
+.stamp{background:var(--red);color:#fff;padding:1px 10px;border-radius:3px;transform:rotate(-2deg);font-family:var(--ui);font-size:15px}
+.hl{font-weight:900;font-size:clamp(28px,5.6vw,48px);line-height:1.2;margin:4px 0 8px;letter-spacing:-.02em;word-break:keep-all}
+.sub{font-size:clamp(16px,2.4vw,19px);font-weight:700;opacity:.85;border-left:5px solid var(--red);padding-left:12px;margin:0 0 16px;word-break:keep-all}
+.cols{display:grid;grid-template-columns:5fr 7fr;gap:20px;align-items:start}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.ph{position:relative;aspect-ratio:4/3;border:2px solid var(--ink);background:#d8c8a0;overflow:hidden}
+.ph img,.ph svg{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.45) contrast(1.05) saturate(.9) brightness(1.35)}
+.ph i{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.28) .8px,transparent 1.1px);background-size:4px 4px;mix-blend-mode:multiply;pointer-events:none}
+.cap{font:12.5px var(--sans);opacity:.75;margin:5px 0 0;font-style:italic}
+.body p{margin:0 0 10px;font-size:15.5px;line-height:1.85;text-align:left;word-break:keep-all;outline:none;border-radius:4px}
+.body p:hover,.body p:focus{background:rgba(243,182,63,.25)}
+.body p:first-child:first-letter{font-weight:900;font-size:3.1em;float:left;line-height:.9;padding:4px 8px 0 0;color:var(--red)}
+.hint{font:12px var(--sans);opacity:.6}
+.quote{margin-top:18px;border:2px solid var(--ink);padding:16px 20px 14px;background:#fff8e6;position:relative}
+.quote:before{content:"“";position:absolute;top:-6px;left:10px;font:900 54px var(--serif);color:var(--red);line-height:1}
+.quote p{margin:12px 0 6px;font-weight:700;font-size:18px;line-height:1.6;word-break:keep-all}
+.quote small{font:12px var(--sans);opacity:.7}
+.foot{margin-top:14px;border-top:4px double var(--ink);padding-top:8px;font:12px var(--sans);opacity:.8;text-align:center}
+.wm{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.13;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='170'><text x='20' y='110' font-family='sans-serif' font-weight='900' font-size='32' fill='%23000' transform='rotate(-24 130 85)'>PREVIEW · 인생신문</text></svg>")}
+.sec-t{font-family:var(--ui);font-size:28px;margin:34px 0 12px}
+.lockwrap{position:relative;margin-top:26px}
+.lockgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;filter:blur(5px);pointer-events:none;user-select:none}
+@media(max-width:600px){.lockgrid{grid-template-columns:1fr 1fr}.lockgrid .lk:nth-child(3){display:none}}
+.lk{background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:12px;box-shadow:4px 4px 0 var(--ink)}
+.lk .ph{aspect-ratio:16/9;border-radius:8px}
+.lk h5{font:700 15px var(--serif);margin:8px 0 2px}.lk p{font:13px var(--sans);margin:0;opacity:.8}
+.lockcta{position:absolute;inset:0;display:grid;place-items:center;padding:10px}
+.lockbox{background:var(--white);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:20px 24px;text-align:center;max-width:400px}
+.lockbox h3{font-family:var(--ui);font-size:26px;margin:0 0 4px}
+.lockbox p{margin:0 0 14px;font-size:14.5px;opacity:.85}
+.tl{position:relative;margin-left:14px;border-left:4px solid var(--ink);padding-left:22px}
+.tli{position:relative;display:grid;grid-template-columns:190px 1fr;gap:16px;margin-bottom:20px;background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:12px;box-shadow:4px 4px 0 var(--ink)}
+.tli:before{content:"";position:absolute;left:-36px;top:22px;width:18px;height:18px;border:3px solid var(--ink);border-radius:50%;background:var(--red)}
+@media(max-width:600px){.tli{grid-template-columns:1fr}}
+.tli .ph{aspect-ratio:4/3;border-radius:8px}
+.tli .w{font:700 12px var(--sans);background:var(--mustard);border:2px solid var(--ink);border-radius:99px;padding:1px 10px;display:inline-block}
+.tli h4{font:900 20px var(--serif);margin:6px 0 4px;word-break:keep-all}
+.tli p{margin:0;font:15px/1.75 var(--serif);word-break:keep-all}
+.ov{position:fixed;inset:0;background:rgba(43,33,24,.55);z-index:50;display:grid;place-items:center;padding:14px;overflow:auto}
+.modal{background:var(--white);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:22px;max-width:560px;width:100%}
+.modal h3{font-family:var(--ui);font-size:28px;margin:0 0 4px}
+.tiers{display:grid;gap:10px;margin:14px 0}
+.tier{display:flex;gap:12px;align-items:center;text-align:left;border:3px solid var(--ink);border-radius:16px;padding:12px 14px;background:var(--white);width:100%}
+.tier.on{background:#fff0b8;box-shadow:4px 4px 0 var(--ink)}
+.tier .r{width:22px;height:22px;border:3px solid var(--ink);border-radius:50%;flex:none;background:#fff}
+.tier.on .r{background:var(--red)}
+.tier b{font-family:var(--ui);font-size:19px;display:block}
+.tier span{font-size:13px;opacity:.8}
+.tier .p{margin-left:auto;font-family:var(--ui);font-size:21px;white-space:nowrap}
+.fine{font-size:12.5px;opacity:.7;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;border-radius:14px;padding:11px 18px;font-size:14.5px;opacity:0;transition:.25s;z-index:80;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.mem{font-size:12.5px;opacity:.65;margin-top:26px;text-align:center}
+
+
+/* ===== 실제 신문 비율(1:1.45) 지면 ===== */
+.npbox{max-width:1060px;margin:0 auto;overflow-x:auto;padding:12px 26px 34px;-webkit-overflow-scrolling:touch}
+.npfit{position:relative;margin:0 auto}
+.np{position:absolute;left:0;top:0;width:1000px;height:1450px;transform-origin:0 0;padding:28px;display:grid;gap:10px 0;color:#1c1710;font-family:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo',serif;overflow:hidden;
+  background-color:#f7edcf;background-image:radial-gradient(ellipse at center,rgba(255,252,238,.7),rgba(150,105,40,.14) 100%);background-size:100% 100%;
+  box-shadow:0 0 0 1px #6b5326,0 0 0 7px #f2e3b9,0 0 0 8px #6b5326,14px 16px 0 8px rgba(27,23,19,.88)}
+.np.front{grid-template-rows:122px 24px 190px 430px 52px 292px 190px 24px}
+.np.chap{grid-template-rows:122px 24px 200px 650px 52px 262px 24px}
+.np:before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(130,85,20,.18),inset 0 0 6px rgba(90,60,20,.35);z-index:0}
+.np:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+  background:linear-gradient(90deg,transparent calc(50% - 16px),rgba(90,60,20,.15) calc(50% - 2px),rgba(255,255,255,.16) 50%,rgba(90,60,20,.08) calc(50% + 3px),transparent calc(50% + 17px)),
+  linear-gradient(180deg,transparent calc(52% - 12px),rgba(90,60,20,.12) calc(52% - 1px),rgba(255,255,255,.12) 52%,transparent calc(52% + 12px))}
+.np>*{position:relative;z-index:1;min-height:0;min-width:0}
+.np.drop{animation:drop .8s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes drop{from{opacity:0;transform-origin:0 0;margin-top:30px}to{opacity:1;margin-top:0}}
+.n-head{display:grid;grid-template-columns:210px 1fr 210px;gap:16px;align-items:center}
+.n-box{border:1.5px solid #1c1710;outline:1px solid #1c1710;outline-offset:3px;padding:10px 10px;font:700 13px/1.55 'Noto Serif KR','Noto Serif CJK KR',serif;text-align:center;margin:4px}
+.n-box b{display:block;font-size:17px;margin:2px 0}
+.n-mast{white-space:nowrap;font:400 84px/1.05 'UnifrakturCook','Noto Serif KR','Noto Serif CJK KR',serif;text-align:center}
+.n-orn{display:block;font:700 12px 'Noto Serif KR',serif;letter-spacing:.5em;margin-bottom:2px}
+.n-date{display:flex;justify-content:space-between;align-items:center;font:700 12px 'Noto Serif KR','Noto Serif CJK KR',serif;border-top:1px solid #1c1710;border-bottom:3px double #1c1710;padding:0 2px;letter-spacing:.05em}
+.n-title{display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;font-size:68px}
+.n-title h1{margin:0;font:900 1em/1.1 'Noto Serif KR','Noto Serif CJK KR',serif;letter-spacing:-.04em;word-break:keep-all;text-shadow:2px 2px 0 rgba(192,57,43,.16)}
+.n-deck{font:700 .26em/1.4 'Noto Serif KR','Noto Serif CJK KR',serif;letter-spacing:.06em;border-top:1px solid #1c1710;border-bottom:1px solid #1c1710;padding:4px 0;margin-top:8px;word-break:keep-all}
+.n-main{display:grid}
+.n-main.f{grid-template-columns:330px 1fr 236px}
+.n-main.c{grid-template-columns:332px 1fr 262px}
+.n-col{padding:0 13px;border-right:1px solid #1c1710;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.n-col:first-child{padding-left:0}.n-col:last-child{border-right:0;padding-right:0}
+.n-fit{flex:1;min-height:0;overflow:hidden;font-size:12.5px}
+.n-mast{min-width:0;overflow:hidden}
+.n-h3{font:900 italic 18px 'Noto Serif KR','Noto Serif CJK KR',serif;margin:0;border-bottom:1px solid #1c1710;padding-bottom:3px;flex:none}
+.n-txt p{font-family:var(--sans);font-size:1em;line-height:1.75;color:#17120b;text-align:left;word-break:keep-all;margin:0 0 .6em;outline:none}
+.n-txt p:hover,.n-txt p:focus{background:rgba(243,182,63,.3)}
+.n-ph{position:relative;border:1.5px solid #1c1710;background:#cdbb8c;overflow:hidden;flex:none}
+.n-ph svg,.n-ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.85) sepia(.4) contrast(1.15) brightness(1.25)}
+.n-ph i{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.3) .8px,transparent 1.1px);background-size:4px 4px;mix-blend-mode:multiply;pointer-events:none}
+.n-cap{font:italic 11.5px/1.4 'Noto Serif KR','Noto Serif CJK KR',serif;text-align:center;margin:0;flex:none}
+.n-boxb{border:1.5px solid #1c1710;outline:1px solid #1c1710;outline-offset:2px;padding:9px 10px;margin:3px;overflow:hidden}
+.n-bh{font:900 12.5px 'Noto Serif KR','Noto Serif CJK KR',serif;letter-spacing:.06em;border-bottom:1px solid #1c1710;padding-bottom:3px;margin:0 0 5px}
+.n-kv div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #1c1710;font:700 11.5px/1.75 'Noto Serif KR','Noto Serif CJK KR',serif}
+.n-kv span:last-child{text-align:right;max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.n-pq{border:2px solid #1c1710;outline:1px solid #1c1710;outline-offset:2px;padding:10px;text-align:center;margin:3px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.n-pq small{display:block;font:italic 700 11.5px 'Noto Serif KR',serif}
+.n-pq b{display:block;font:900 1em/1.5 'Noto Serif KR','Noto Serif CJK KR',serif;margin-top:5px;word-break:keep-all}
+.n-pq.fitq{font-size:19px}
+.n-band{display:flex;align-items:center;justify-content:center;text-align:center;font:900 italic 30px/1.2 'Noto Serif KR','Noto Serif CJK KR',serif;border-top:3px double #1c1710;border-bottom:1px solid #1c1710;word-break:keep-all;overflow:hidden}
+.n-brief{display:grid;grid-template-columns:repeat(var(--nb,4),1fr)}
+.n-b{padding:0 12px;border-right:1px solid #1c1710;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.n-b:first-child{padding-left:0}.n-b:last-child{border-right:0;padding-right:0}
+.n-b .n-ph{height:124px}
+.n-tag{align-self:flex-start;font:900 10.5px 'Noto Serif KR',serif;letter-spacing:.1em;background:#1c1710;color:#f2e3b9;padding:1px 8px}
+.n-b h4{margin:0;font:900 15.5px/1.3 'Noto Serif KR','Noto Serif CJK KR',serif;word-break:keep-all;flex:none}
+.n-b .n-fit{font-family:var(--sans);font-size:13.5px;line-height:1.7;color:#17120b;text-align:left;word-break:keep-all}
+.n-low{display:grid;grid-template-columns:1fr;gap:0}
+.n-low.three{grid-template-columns:repeat(3,1fr)}
+.n-edi{display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.n-edi h4{margin:0;font:900 italic 20px 'Noto Serif KR','Noto Serif CJK KR',serif;border-bottom:1px solid #1c1710;padding-bottom:3px}
+.n-edi .n-fit{font-family:var(--sans);font-size:17px;line-height:1.85;color:#17120b;text-align:left;word-break:keep-all}
+.n-ad{margin:2px 0 2px 16px;border:2px dashed #b4382a;padding:10px 12px;text-align:center;background:rgba(255,255,255,.35);display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden}
+.n-ad b{font:900 20px/1.25 'Noto Serif KR','Noto Serif CJK KR',serif;color:#b4382a;word-break:keep-all}
+.n-ad span{font:700 12px/1.55 'Noto Serif KR','Noto Serif CJK KR',serif}
+.n-ad em{font:900 italic 26px 'Noto Serif KR',serif;font-style:italic}
+.n-foot{display:flex;align-items:center;justify-content:center;font:700 11px 'Noto Serif KR','Noto Serif CJK KR',serif;letter-spacing:.18em;border-top:1px solid #1c1710}
+.n-chips{display:flex;flex-wrap:wrap;gap:6px}
+.n-chips span{border:1.5px solid #1c1710;padding:2px 9px;font:700 12.5px 'Noto Serif KR','Noto Serif CJK KR',serif;background:rgba(255,255,255,.35)}
+.n-note{padding:0 14px;border-right:1px solid #1c1710;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.n-note:first-child{padding-left:0}.n-note:last-child{border-right:0;padding-right:0}
+.n-note .n-fit{font-family:var(--sans);font-size:14.5px;line-height:1.75;color:#17120b;text-align:left;word-break:keep-all}
+.n-stamp{position:absolute;right:-8px;top:-10px;width:72px;height:72px;border:3px solid #c0392b;border-radius:50%;color:#c0392b;font:900 17px/1.05 'Noto Serif KR','Noto Serif CJK KR',serif;display:grid;place-items:center;text-align:center;transform:rotate(-14deg);box-shadow:inset 0 0 0 3px rgba(192,57,43,.3);background:rgba(244,230,192,.94);z-index:3}
+.n-wm{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><text x='20' y='120' font-family='sans-serif' font-weight='900' font-size='36' fill='%23000' transform='rotate(-24 150 100)'>PREVIEW · 인생신문</text></svg>")}
+.arrive{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--white);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:10px 18px;max-width:640px;margin:0 auto 14px;font-family:var(--ui);font-size:21px;text-align:center}
+.arrive .mb{font-size:38px;display:inline-block;animation:bob .7s ease-in-out infinite alternate}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:2px 0 6px}
+.qprof{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.qprof input{padding:10px 12px;font-size:16px}.qprof label.f{font-size:16px}
+.meter{display:flex;align-items:center;gap:10px;font:700 13px var(--sans);margin-top:12px;opacity:.85}
+.meter .mbar{flex:1;height:12px;border:2.5px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+.meter .mbar i{display:block;height:100%;background:var(--teal);transition:width .2s}
+.hintx{font-size:13px;opacity:.7;margin:6px 2px 0}
+.tlbar{display:flex;gap:12px;overflow-x:auto;padding:14px 6px 18px;position:relative;scroll-snap-type:x proximity}
+.tlbar:before{content:"";position:absolute;left:0;right:0;top:41px;height:4px;background:var(--ink)}
+.tn{flex:1 0 130px;text-align:center;background:none;border:0;position:relative;padding:0 4px;scroll-snap-align:center}
+.tn .dot{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);background:var(--white);display:grid;place-items:center;font:22px var(--ui);margin:0 auto 8px;position:relative;z-index:1;box-shadow:3px 3px 0 var(--ink);transition:transform .1s}
+.tn:hover .dot{transform:translateY(-3px)}
+.tn.on .dot{background:var(--mustard)}
+.tn .lb{font:700 12px var(--sans);display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:1px 10px}
+.tn h5{font:900 14px var(--serif);margin:5px 0 0;word-break:keep-all}
+.tn.tlk .dot{background:#e8dcc0}.tn.tlk h5{filter:blur(4px)}
+.sec-t{font-family:var(--ui);font-size:28px;margin:30px 0 8px;text-align:center}
+.sec-t small{font:500 14px var(--sans);opacity:.7;display:block}
+.vnav{display:flex;justify-content:space-between;align-items:center;margin:14px 6px 30px;max-width:1000px;margin-left:auto;margin-right:auto}
+.vnav span{font:700 13px var(--sans);opacity:.7}
+.hero2{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:26px;align-items:start}
+.hcol .h1,.hcol .lead{text-align:left}.hcol .center{text-align:left}
+.stage{position:relative;height:640px;pointer-events:none}
+.sample{position:absolute;left:14px;top:6px;width:1000px;transform-origin:top left;transform:scale(.4) rotate(2deg)}
+.sample.back{transform:scale(.4) rotate(-5deg) translate(180px,50px);opacity:.92}
+.sample .np{position:relative}
+@media(max-width:899px){
+  .hero2{grid-template-columns:1fr;gap:18px}
+  .stage{order:-1;height:250px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+  .sample{left:50%;margin-left:-190px;transform:scale(.38) rotate(1.5deg)}.sample.back{display:none}
+  .hcol .h1,.hcol .lead,.hcol .center{text-align:center}
+}
+
+.rd{max-width:680px;margin:0 auto 18px;background:#f2e3b9;color:#1c1710;border:1px solid #6b5326;box-shadow:0 0 0 4px #f2e3b9,0 0 0 5px #6b5326,8px 9px 0 4px rgba(27,23,19,.88);padding:18px 18px 22px;font-family:'Noto Serif KR','Noto Serif CJK KR',serif;background-image:radial-gradient(ellipse at center,rgba(255,250,230,.55),rgba(150,105,40,.25) 100%)}
+.rd .rm{text-align:center;font:400 clamp(34px,11vw,56px)/1.1 'UnifrakturCook','Noto Serif KR',serif;white-space:nowrap}
+.rd .rdate{display:flex;justify-content:space-between;font:700 11px serif;border-top:1px solid #1c1710;border-bottom:3px double #1c1710;padding:2px 0;margin:6px 0 12px}
+.rd h1{font:900 clamp(24px,7.2vw,38px)/1.15 serif;letter-spacing:-.04em;word-break:keep-all;margin:0 0 6px;text-align:center}
+.rd .rdeck{text-align:center;font:700 12.5px/1.5 serif;border-top:1px solid #1c1710;border-bottom:1px solid #1c1710;padding:4px 0;margin-bottom:14px;word-break:keep-all}
+.rd .n-ph{margin:10px 0 4px}
+.rd p{font-family:var(--sans);font-size:15px;line-height:1.9;color:#17120b;text-align:left;word-break:keep-all;margin:0 0 10px}
+.rd h3{font:900 italic 16px serif;border-bottom:1px solid #1c1710;margin:16px 0 8px;padding-bottom:3px}
+.rd .rq{border:2px solid #1c1710;outline:1px solid #1c1710;outline-offset:2px;margin:14px 4px;padding:12px;text-align:center;font:900 15.5px/1.55 serif;word-break:keep-all}
+.rd .rq small{display:block;font:italic 700 12px serif;margin-bottom:4px}
+.rd .rband{text-align:center;font:900 italic 19px/1.3 serif;border-top:3px double #1c1710;border-bottom:1px solid #1c1710;padding:8px 0;margin:16px 0 6px;word-break:keep-all}
+.rd .rb{border-top:1px dotted #1c1710;padding-top:8px;margin-top:10px}
+.rd .rb h4{margin:4px 0;font:900 15px/1.3 serif}
+.rd .rb p{font-size:14px;line-height:1.8}
+.rd .rbox{border:1.5px solid #1c1710;padding:8px 10px;margin:10px 0}
+
+.qsteps{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.qsteps i{width:34px;height:34px;border:3px solid var(--ink);border-radius:50%;background:var(--white);display:grid;place-items:center;font:normal 16px var(--ui);flex:none}
+.qsteps i.d{background:var(--teal);color:#fff}
+.qsteps i.c{background:var(--mustard);transform:scale(1.18);box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:420px){.qsteps{gap:4px}.qsteps i{width:29px;height:29px;font-size:14px}}
+.qcard{background:var(--white);border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.qband{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:3px solid var(--ink);background:var(--qc,#f3b63f)}
+.qband .em{width:52px;height:52px;border:3px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:28px;flex:none;box-shadow:2px 2px 0 var(--ink)}
+.qband .ch{font-family:var(--ui);font-size:25px;line-height:1.1}
+.qband .no{font:700 12px var(--sans);opacity:.8}
+.qbody{padding:18px}
+.qask{display:flex;gap:12px;align-items:flex-start}
+.qask .reporter{width:64px;height:64px;flex:none}
+.qask .qb{position:relative;font-family:var(--ui);font-size:clamp(20px,5.4vw,25px);line-height:1.4;padding-top:6px;word-break:keep-all}
+.pad{margin-top:16px;position:relative;background:#fffbe9;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.pad:before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:rgba(217,69,43,.35)}
+.pad textarea{display:block;width:100%;border:0;border-radius:0;background:repeating-linear-gradient(transparent 0 31px,rgba(47,158,143,.28) 31px 32px);background-attachment:local;line-height:32px;padding:8px 14px 8px 48px;min-height:224px;font:500 17px/32px var(--sans);box-shadow:none}
+.pad textarea:focus{box-shadow:none;outline:none}
+.pad .cnt{position:absolute;right:10px;bottom:6px;font:700 11.5px var(--sans);opacity:.5;pointer-events:none}
+.pad:focus-within{box-shadow:0 0 0 4px rgba(243,182,63,.55)}
+.hintb{font-size:13px;margin:10px 2px 0;background:#fff0b8;border:2px dashed var(--ink);border-radius:12px;padding:7px 12px}
+.stk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stk button{font-family:var(--ui);font-size:16px;border:2.5px solid var(--ink);border-radius:12px;padding:5px 13px;background:#fff;box-shadow:2px 2px 0 var(--ink);transform:rotate(var(--r,-1deg))}
+.stk button:nth-child(2){--r:1.2deg}.stk button:nth-child(3){--r:-.6deg}
+.stk button:active{transform:translate(2px,2px);box-shadow:none}
+.qnav{position:sticky;bottom:0;display:flex;gap:10px;justify-content:space-between;padding:12px 18px;background:var(--white);border-top:3px solid var(--ink)}
+.qnav .btn{flex:1;text-align:center;padding:11px 10px}
+.qnav .btn.ghost{flex:0 0 auto;padding:11px 18px}
+.toast{pointer-events:none!important;bottom:90px!important}
+#printall{display:none}
+@media print{
+  @page{size:A3 portrait;margin:6mm}
+  body{background:#fff}
+  body>*{display:none!important}
+  body>#printall{display:block!important}
+  #printall .np{position:relative!important;transform:none!important;margin:10px auto 0;page-break-after:always;break-after:page}
+  #printall .np:last-child{page-break-after:auto;break-after:auto}
+  .n-wm{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo" id="home"><b>인생</b>신문</div><div class="sp"></div><span class="tag">시제품 · 가격은 가설</span></div>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<div id="printall"></div>
+
+<script>
+/* ---------- 절차적 뉴스 이미지 ---------- */
+function rng(seed){
+  var h=1779033703^seed.length;
+  for(var i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  var a=h>>>0;
+  return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+}
+function scene(motif,hue,seed,low){
+  var r=rng(String(seed)+motif), H=((Math.round(hue)%360)+360)%360;
+  function c(s,l,a,dh){a=a==null?1:a;dh=dh||0;return 'hsla('+((H+dh+360)%360)+','+s+'%,'+l+'%,'+a+')'}
+  function n(a,b){return a+r()*(b-a)}
+  function f(x){return x.toFixed(1)}
+  var uid='s'+Math.floor(r()*1e8), o='', i, x, y;
+  for(i=0;i<45;i++) o+='<circle cx="'+f(n(0,800))+'" cy="'+f(n(0,290))+'" r="'+f(n(.5,1.8))+'" fill="#fff" opacity="'+f(n(.2,.8))+'"/>';
+  var M={
+    space:function(){
+      var cx=n(380,620),cy=n(230,290),R=n(70,105),s='';
+      s+='<defs><radialGradient id="'+uid+'p" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+c(70,62,1,20)+'"/><stop offset="1" stop-color="'+c(60,10)+'"/></radialGradient></defs>';
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R*1.5)+'" fill="'+c(80,60,.09,20)+'"/>';
+      s+='<ellipse cx="'+f(cx)+'" cy="'+f(cy)+'" rx="'+f(R*1.9)+'" ry="'+f(R*.3)+'" fill="none" stroke="'+c(70,72,.5,40)+'" stroke-width="3" transform="rotate(-16 '+f(cx)+' '+f(cy)+')"/>';
+      s+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R)+'" fill="url(#'+uid+'p)"/>';
+      s+='<circle cx="'+f(n(90,220))+'" cy="'+f(n(190,250))+'" r="'+f(n(14,28))+'" fill="'+c(10,82)+'" opacity=".9"/>';
+      s+='<path d="M0 450 L0 410 Q200 380 400 405 T800 395 L800 450Z" fill="'+c(40,5)+'"/>';
+      return s;
+    },
+    sky:function(){
+      var s='',sx=n(150,650);
+      s+='<circle cx="'+f(sx)+'" cy="230" r="110" fill="'+c(90,70,.15,40)+'"/><circle cx="'+f(sx)+'" cy="230" r="56" fill="'+c(90,72,1,40)+'"/>';
+      for(i=0;i<6;i++){x=n(0,780);y=n(230,400);s+='<g fill="'+c(30,85,.22)+'"><ellipse cx="'+f(x)+'" cy="'+f(y)+'" rx="'+f(n(60,110))+'" ry="'+f(n(14,24))+'"/><ellipse cx="'+f(x+40)+'" cy="'+f(y-12)+'" rx="'+f(n(40,70))+'" ry="'+f(n(14,22))+'"/></g>'}
+      for(i=0;i<5;i++){x=n(100,700);y=n(200,300);s+='<path d="M'+f(x)+' '+f(y)+' q10 -10 20 0 q10 -10 20 0" fill="none" stroke="'+c(20,90,.8)+'" stroke-width="2.5"/>'}
+      s+='<path d="M0 450 L0 400 Q220 360 420 395 T800 380 L800 450Z" fill="'+c(40,6)+'"/>';
+      return s;
+    },
+    city:function(){
+      var s='',l;
+      s+='<ellipse cx="400" cy="420" rx="520" ry="150" fill="'+c(80,55,.22,30)+'"/>';
+      for(l=0;l<3;l++){
+        x=-10;
+        while(x<810){
+          var w=n(28,70),hh=n(70+l*20,200+l*50);
+          s+='<rect x="'+f(x)+'" y="'+f(450-hh)+'" width="'+f(w)+'" height="'+f(hh)+'" fill="'+c(40,5+l*5)+'"/>';
+          if(l===2){
+            for(var wy=450-hh+8;wy<440;wy+=14){for(var wx=x+5;wx<x+w-8;wx+=11){if(r()<.34)s+='<rect x="'+f(wx)+'" y="'+f(wy)+'" width="5" height="7" fill="'+c(95,68,.9,40)+'"/>'}}
+          }
+          x+=w+n(0,6);
+        }
+      }
+      return s;
+    },
+    nature:function(){
+      var s='';
+      s+='<circle cx="'+f(n(150,650))+'" cy="230" r="48" fill="'+c(90,70,1,40)+'" opacity=".95"/>';
+      var cols=[c(35,14),c(38,10),c(40,6)];
+      for(var k=0;k<3;k++){
+        var by=300+k*55;
+        s+='<path d="M0 450 L0 '+f(by)+' C 200 '+f(by-n(30,70))+' 380 '+f(by+n(10,40))+' 560 '+f(by-n(20,50))+' S 760 '+f(by)+' 800 '+f(by-20)+' L800 450Z" fill="'+cols[k]+'"/>';
+      }
+      for(i=0;i<16;i++){x=n(10,790);y=n(380,440);var t=n(14,30);s+='<polygon points="'+f(x)+','+f(y-t*2.2)+' '+f(x-t*.6)+','+f(y)+' '+f(x+t*.6)+','+f(y)+'" fill="'+c(45,5)+'"/>'}
+      return s;
+    },
+    ocean:function(){
+      var s='',k,p;
+      s+='<circle cx="'+f(n(250,550))+'" cy="250" r="70" fill="'+c(90,68,1,40)+'"/><rect x="0" y="250" width="800" height="200" fill="'+c(60,12)+'"/>';
+      for(k=0;k<6;k++){
+        var by=262+k*30; p='M0 450 L0 '+by;
+        for(x=0;x<=800;x+=20)p+=' L'+x+' '+f(by+Math.sin(x/(50+k*8)+k*1.7)*(5+k*2));
+        p+=' L800 450Z';
+        s+='<path d="'+p+'" fill="'+c(60,14+k*4,.92)+'"/>';
+      }
+      return s;
+    },
+    lab:function(){
+      var s='',k,a,rot=[0,60,120];
+      for(x=0;x<=800;x+=40)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="450" stroke="'+c(60,50,.07)+'"/>';
+      for(y=0;y<=450;y+=40)s+='<line x1="0" y1="'+y+'" x2="800" y2="'+y+'" stroke="'+c(60,50,.07)+'"/>';
+      var cx=n(330,470),cy=225;
+      for(k=0;k<3;k++){
+        s+='<ellipse cx="'+f(cx)+'" cy="'+cy+'" rx="190" ry="60" fill="none" stroke="'+c(80,66,.6,40)+'" stroke-width="2" transform="rotate('+(rot[k]+n(-8,8)).toFixed(0)+' '+f(cx)+' '+cy+')"/>';
+        a=n(0,6.28);
+        var ex=190*Math.cos(a),ey=60*Math.sin(a),rr=rot[k]*Math.PI/180;
+        s+='<circle cx="'+f(cx+ex*Math.cos(rr)-ey*Math.sin(rr))+'" cy="'+f(cy+ex*Math.sin(rr)+ey*Math.cos(rr))+'" r="7" fill="'+c(90,72,1,40)+'"/>';
+      }
+      s+='<circle cx="'+f(cx)+'" cy="'+cy+'" r="26" fill="'+c(90,62,1,40)+'"/><circle cx="'+f(cx)+'" cy="'+cy+'" r="52" fill="'+c(90,62,.15,40)+'"/>';
+      for(i=0;i<10;i++)s+='<circle cx="'+f(n(30,770))+'" cy="'+f(n(30,420))+'" r="3" fill="'+c(80,70,.6)+'"/>';
+      return s;
+    },
+    crowd:function(){
+      var s='',row;
+      s+='<polygon points="320,0 480,0 700,450 100,450" fill="'+c(80,70,.12,30)+'"/>';
+      for(i=0;i<4;i++){x=n(80,720);s+='<rect x="'+f(x)+'" y="180" width="3" height="120" fill="'+c(20,30)+'"/><rect x="'+f(x+3)+'" y="184" width="'+f(n(46,70))+'" height="30" fill="'+c(90,55,.9,30)+'"/>'}
+      for(row=0;row<4;row++){
+        var sc=.7+row*.28,yy=300+row*42;
+        for(x=-20+(row%2)*18;x<830;x+=34*sc){
+          var jx=x+n(-4,4),hy=yy+n(-6,6);
+          s+='<circle cx="'+f(jx)+'" cy="'+f(hy)+'" r="'+f(10*sc)+'" fill="'+c(30,6+row*4)+'"/>';
+          s+='<path d="M'+f(jx-15*sc)+' '+f(hy+70*sc)+' Q'+f(jx-14*sc)+' '+f(hy+12*sc)+' '+f(jx)+' '+f(hy+12*sc)+' Q'+f(jx+14*sc)+' '+f(hy+12*sc)+' '+f(jx+15*sc)+' '+f(hy+70*sc)+'Z" fill="'+c(30,6+row*4)+'"/>';
+        }
+      }
+      return s;
+    },
+    ruins:function(){
+      var s='';
+      s+='<circle cx="'+f(n(200,600))+'" cy="240" r="64" fill="'+c(70,72,.92,30)+'"/>';
+      s+='<rect x="0" y="380" width="800" height="70" fill="'+c(30,6)+'"/>';
+      for(i=0;i<7;i++){
+        x=40+i*110+n(-14,14);var hh=n(120,260),w=36;
+        s+='<polygon points="'+f(x)+',380 '+f(x)+','+f(380-hh)+' '+f(x+w*.3)+','+f(380-hh-n(8,24))+' '+f(x+w*.6)+','+f(380-hh+8)+' '+f(x+w)+','+f(380-hh-4)+' '+f(x+w)+',380" fill="'+c(25,17+i%3*4)+'"/>';
+        s+='<rect x="'+f(x-5)+'" y="372" width="'+(w+10)+'" height="10" fill="'+c(25,12)+'"/>';
+      }
+      return s;
+    },
+    machine:function(){
+      var s='';
+      function gear(cx,cy,R,teeth,l){
+        var circ=2*Math.PI*R;
+        return '<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R)+'" fill="none" stroke="'+c(30,l)+'" stroke-width="16" stroke-dasharray="'+f(circ/teeth/2)+'"/>'+
+               '<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R-4)+'" fill="'+c(30,l-6)+'"/><circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(R*.28)+'" fill="'+c(40,l+22)+'"/>';
+      }
+      for(i=0;i<4;i++){y=n(40,400);s+='<line x1="0" y1="'+f(y)+'" x2="800" y2="'+f(y)+'" stroke="'+c(40,16)+'" stroke-width="'+f(n(6,14))+'"/>'}
+      s+='<ellipse cx="'+f(n(250,550))+'" cy="260" rx="260" ry="140" fill="'+c(90,55,.16,40)+'"/>';
+      s+=gear(n(180,260),n(240,300),n(100,130),14,24);
+      s+=gear(n(380,470),n(150,200),n(70,90),10,30);
+      s+=gear(n(560,680),n(280,330),n(80,110),12,22);
+      s+='<rect x="0" y="410" width="800" height="40" fill="'+c(30,5)+'"/>';
+      return s;
+    },
+    storm:function(){
+      var s='',k;
+      for(k=0;k<9;k++)s+='<ellipse cx="'+f(n(0,800))+'" cy="'+f(n(120,210))+'" rx="'+f(n(90,170))+'" ry="'+f(n(30,56))+'" fill="'+c(15,9+k%3*3,.95)+'"/>';
+      var bx=n(260,540),p='M'+f(bx)+' 150';
+      y=150;x=bx;
+      for(k=0;k<6;k++){y+=n(40,62);x+=n(-45,45);p+=' L'+f(x)+' '+f(y)}
+      s+='<path d="'+p+'" fill="none" stroke="'+c(90,80,.3,40)+'" stroke-width="16" stroke-linejoin="round"/><path d="'+p+'" fill="none" stroke="'+c(40,96,1,40)+'" stroke-width="4" stroke-linejoin="round"/>';
+      for(i=0;i<70;i++){x=n(0,800);y=n(160,430);s+='<line x1="'+f(x)+'" y1="'+f(y)+'" x2="'+f(x-8)+'" y2="'+f(y+24)+'" stroke="'+c(40,80,.25)+'"/>'}
+      s+='<path d="M0 450 L0 410 Q300 395 800 415 L800 450Z" fill="'+c(30,4)+'"/>';
+      return s;
+    }
+  };
+  o+=(M[motif]||M.city)();
+  return '<svg viewBox="0 0 800 450" preserveAspectRatio="'+(low?'xMidYMax':'xMidYMid')+' slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+    '<defs><linearGradient id="'+uid+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c(55,9)+'"/><stop offset="1" stop-color="'+c(55,25)+'"/></linearGradient>'+
+    '<radialGradient id="'+uid+'v" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.6)"/></radialGradient>'+
+    '<pattern id="'+uid+'h" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="rgba(0,0,0,.28)"/></pattern></defs>'+
+    '<rect width="800" height="450" fill="url(#'+uid+'b)"/>'+o+
+    '<rect width="800" height="450" fill="url(#'+uid+'h)"/><rect width="800" height="450" fill="url(#'+uid+'v)"/></svg>';
+}
+
+
+
+
+
+
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clip(s,n){s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s}
+var TIERS=[{id:'pdf',n:'디지털 전체판',d:'시기별 신문 전부 + 고화질 PDF(A3) 저장',p:19900,u:'원'}];
+var QS=[
+ {ch:'어린 시절',emoji:'🌾',t:'어릴 때 살던 동네와, 그때 가장 선명한 장면을 들려주세요',hint:'예) 골목 끝 문방구, 할머니 댁 마루, 학교 가는 길의 냄새…',chips:['우리 동네는 ','가장 선명한 장면은 ','그때 자주 놀던 곳은 ']},
+ {ch:'학창 시절',emoji:'🎒',t:'학창 시절의 나는 어떤 아이였나요? 기억나는 친구나 사건도 좋아요',hint:'예) 점심시간, 동아리, 짝꿍, 혼났던 일, 처음 칭찬받은 일…',chips:['그때 나는 ','제일 친했던 친구는 ','잊히지 않는 일은 ']},
+ {ch:'푹 빠진 것',emoji:'🔥',t:'지금이 아니라 "그때" 가장 푹 빠졌던 건 무엇이었나요?',hint:'예) 게임, 가수, 그림, 운동, 수집, 책…',chips:['시간 가는 줄 몰랐던 건 ','그걸 하면 ','지금도 생각나는 건 ']},
+ {ch:'첫 도전',emoji:'🚀',t:'처음으로 용기 내서 도전했던 일은 무엇이었나요?',hint:'예) 첫 아르바이트, 첫 발표, 혼자 간 여행, 첫 작품…',chips:['처음으로 ','가장 떨렸던 건 ','결과는 ']},
+ {ch:'고비',emoji:'🌧️',t:'가장 힘들었던 때와, 그때 나를 버티게 한 것은 무엇이었나요?',hint:'적고 싶은 만큼만 적어도 괜찮아요. 버티게 한 사람, 음식, 노래도 좋아요.',chips:['그때 나는 ','버틸 수 있었던 건 ','지금 돌아보면 ']},
+ {ch:'소중한 사람들',emoji:'🤝',t:'내 인생에서 빼놓을 수 없는 사람들은 누구인가요?',hint:'예) 가족, 친구, 선생님, 동료 — 그 사람이 해 준 말이나 행동도 함께.',chips:['제일 고마운 사람은 ','그 사람은 ','늘 해 주던 말은 ']},
+ {ch:'자랑스러운 순간',emoji:'🏆',t:'스스로 가장 자랑스러웠던 순간은 언제였나요?',hint:'작아도 괜찮아요. 아무도 몰랐던 순간도 좋아요.',chips:['그날 나는 ','가장 기뻤던 건 ','스스로에게 ']},
+ {ch:'미래의 나에게',emoji:'💌',t:'미래의 나에게 한마디 남긴다면 무엇이라고 쓰고 싶나요?',hint:'예) 부탁, 응원, 약속, 잊지 말았으면 하는 것…',chips:['미래의 나에게. ','잊지 말아 줘 ','꼭 하고 싶은 건 ']}
+];
+var NQ=QS.length;
+var DEMO={name:'정서윤',birth:'1996',home:'대전',job:'사진을 찍는 디자이너',occ:'서른 살',
+ a:['대전 은행동 골목에서 자랐어요. 아빠 필름 카메라를 몰래 만지다 혼난 게 제일 선명한 기억이에요. 동네 문방구 앞 오락기 소리가 아직도 귀에 남아 있어요.',
+    '중학교 때 방송반에서 사진 담당이었어요. 점심시간마다 현상한 사진을 복도에 붙였는데, 친구들이 줄 서서 구경해서 처음으로 내 일이 자랑스러웠어요.',
+    '대학교 때 필름 사진에 완전히 빠졌어요. 주말마다 가방에 카메라 두 대를 넣고 시장과 골목을 돌아다녔고, 한 롤이 현상돼서 나오는 순간이 제일 설렜어요.',
+    '스물네 살에 처음으로 전시를 열었어요. 친구 작업실 벽을 빌려서 사진 열두 장을 걸었는데, 개막날 열 명도 안 왔지만 끝까지 서 있었어요.',
+    '첫 회사에서 지쳐서 반년 동안 카메라를 못 들었어요. 그때 어머니가 말없이 김치볶음밥을 해 주셨고, 그걸 먹으면서 다시 해 보자고 생각했어요.',
+    '대학 동기 지아가 제 사진을 제일 먼저 믿어 줬어요. 그리고 엄마는 제가 뭘 하든 사진은 계속 찍으라고 하세요.',
+    '작년에 작은 사진집을 독립출판으로 냈어요. 삼백 부를 찍었는데 두 달 만에 다 나갔고, 모르는 사람이 후기를 써 준 날 하루 종일 웃었어요.',
+    '마흔 살의 나에게. 지금처럼 겁먹어도 일단 셔터를 누르는 사람이면 좋겠어. 그리고 가끔은 엄마가 해 준 김치볶음밥 먹으러 대전에 내려가.'],
+ taste:{food:'어머니표 김치볶음밥',song:'비 오는 날 듣는 재즈',now:'골목 필름 사진, 드립 커피'}};
+var S={view:'intro',name:'',birth:'',home:'',job:'',occ:'',photo:null,a:['','','','','','','',''],taste:{food:'',song:'',now:''},qi:0,front:null,full:null,paid:false,sel:'pdf',mode:'ai',calls:0,ev:0,zoom:false,read:(window.innerWidth<720)};
+var SAMPLE=null,app=$('#app');
+function occ(){return S.occ||'생일'}
+function nm(){return S.name||'나'}
+function seed(){return S.name+occ()}
+function nans(){return S.a.filter(function(x){return x.trim()}).length}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2600)}
+
+/* ---------- AI ---------- */
+async function ai(prompt){
+  if(!SAMPLE)throw new Error('no-ai');
+  S.calls++;
+  var to=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},75000)});
+  return await Promise.race([SAMPLE.json(prompt,{modelTier:'default',cache:false}),to]);
+}
+function facts(){
+  var o='[프로필] 이름='+nm()+(S.birth?', 태어난 해='+S.birth:'')+(S.home?', 자란 곳='+S.home:'')+(S.job?', 하는 일='+S.job:'')+', 기념하는 날='+occ()+'\n';
+  var t=S.taste;if(t.food||t.song||t.now)o+='[취향] '+(t.food?'좋아하는 음식='+t.food+'; ':'')+(t.song?'좋아하는 노래='+t.song+'; ':'')+(t.now?'요즘 빠진 것='+t.now:'')+'\n';
+  S.a.forEach(function(a,i){if(a.trim())o+='[q'+(i+1)+' '+QS[i].ch+'] 질문: '+QS[i].t+'\n    답변: '+a.trim()+'\n'});
+  return o;
+}
+var RULES='절대 규칙:\n1) 위 프로필·취향·답변에 적힌 사실만 쓴다. 이름, 장소, 숫자, 연도, 사건, 대화를 지어내지 않는다.\n2) 답변이 없는 질문(q번호)은 쓰지 않는다. src 에는 답변이 있는 q번호만 쓴다.\n3) 본인(이름)에 대한 3인칭 기사로, 따뜻한 신문 기자체(~했다)로 쓰고 과장하지 않는다.\n4) quote 는 답변에서 한 글자도 바꾸지 않고 그대로 옮긴 한 문장이다.\n5) JSON 외의 글은 출력하지 않는다.';
+var MOTIFS=['nature','city','crowd','ocean','machine','sky'];
+function frontPrompt(){
+  return '당신은 한 사람의 인생을 신문 1면으로 정리하는 따뜻한 기자입니다.\n'+facts()+'\n'+RULES+
+  '\n\n다음 JSON으로만 답하세요:\n{"headline":"머리기사 제목(26자 이내)","subhead":"부제(40자 이내)","lead":["문단1(60~90자)","문단2(60~90자)","문단3(60~90자)"],"quote":"답변 속 문장 그대로","motif":"nature|city|crowd|ocean|machine|sky 중 하나","caption":"사진 설명(25자 이내, 사실만)","band":"가운데 띠 제목(28자 이내)","briefs":[{"tag":"분류(5자 이내)","headline":"짧은 기사 제목(20자 이내)","body":"50~70자","src":"q번호","motif":"..."}, 정확히 4개],"editorial":{"title":"사설 제목(16자 이내)","body":"이 사람의 이야기를 읽고 쓰는 따뜻한 사설(120~170자, 새 사실 없이)"}}';
+}
+function fullPrompt(){
+  return '당신은 한 사람의 인생을 시기별 신문으로 정리하는 따뜻한 기자입니다. 각 장면은 그 시기의 신문 한 부가 됩니다.\n'+facts()+'\n'+RULES+
+  '\n6) when 은 답변에 나온 시기이거나 "어린 시절","학창 시절","청년 시절","지금" 같은 일반 표현만 쓴다. 답변에 없는 연도를 쓰지 않는다.\n7) 장면은 답변이 있는 질문 중 4~6개를 고르고, 마지막 장면은 q8(있다면) 또는 "지금"으로 한다. 각 장면은 서로 다른 src 를 쓴다.\n8) keywords 는 해당 답변 속에 실제로 나오는 단어만 쓴다.\n\n다음 JSON으로만 답하세요:\n'+
+  '{"timeline":[{"src":"q번호","when":"시기(8자 이내)","title":"짧은 제목(14자 이내)","headline":"그 시기 신문의 머리기사(24자 이내)","deck":"부제(36자 이내)","body":["문단1(80~110자)","문단2(80~110자)","문단3(80~110자)"],"keywords":["단어","단어","단어"],"summary":"한 줄 요약(36자 이내)","motif":"nature|city|crowd|ocean|machine|sky 중 하나"}, ...4~6개]}';
+}
+function qnum(s){var m=/^q([1-8])$/.exec(String(s||''));return m?parseInt(m[1],10)-1:-1}
+function answered(i){return i>=0&&i<NQ&&!!S.a[i].trim()}
+function normFront(r){
+  var f={headline:clip(r&&r.headline,40),subhead:clip(r&&r.subhead,70),band:clip(r&&r.band,44)};
+  f.lead=((r&&r.lead)||[]).slice(0,3).map(function(p){return clip(typeof p==='string'?p:(p&&p.text),170)}).filter(function(p){return p.length>20});
+  var all=S.a.join(' '),q=String((r&&r.quote)||'').trim();
+  if(!q||all.indexOf(q)<0){var c=lastAns();q=c.split(/(?<=[.!?。])\s+/).pop()||c}
+  f.quote=clip(q,100);
+  f.motif=MOTIFS.indexOf(r&&r.motif)>=0?r.motif:'nature';
+  f.caption=clip(r&&r.caption,40);
+  f.briefs=((r&&r.briefs)||[]).map(function(b,i){var si=qnum(b&&b.src);return {tag:clip(b&&b.tag,8),headline:clip(b&&b.headline,30),body:clip(b&&b.body,120),src:si,motif:MOTIFS.indexOf(b&&b.motif)>=0?b.motif:MOTIFS[(i+2)%6]}})
+    .filter(function(b){return b.headline&&b.body.length>15&&answered(b.src)}).slice(0,4);
+  var e=r&&r.editorial;f.editorial={title:clip(e&&e.title,24),body:clip(e&&e.body,230)};
+  if(!f.editorial.title||f.editorial.body.length<30)f.editorial=edFallback();
+  if(!f.band)f.band=clip(f.subhead||f.headline,40);
+  if(!f.headline||!f.lead.length)throw new Error('bad-front');
+  if(f.briefs.length<2)f.briefs=briefFallback();
+  return f;
+}
+function lastAns(){for(var i=NQ-1;i>=0;i--)if(answered(i))return S.a[i].trim();return ''}
+function edFallback(){return {title:'오늘의 사설',body:nm()+' 님이 직접 적어 준 이야기를 모았다. 큰 사건이 아니어도, 기억하고 적어 두는 순간 한 사람의 하루하루는 신문 한 면이 된다. 이 지면은 그 기록의 첫 호다.'}}
+function briefFallback(){
+  var idx=[];for(var i=0;i<NQ;i++)if(answered(i))idx.push(i);
+  return idx.slice(-4).map(function(i,k){return {tag:QS[i].ch,headline:QS[i].ch+'의 기록',body:clip(S.a[i].trim(),90),src:i,motif:MOTIFS[(i+k)%6]}});
+}
+function normFull(r){
+  var used={};
+  var tl=((r&&r.timeline)||[]).slice(0,6).map(function(t,i){
+    var si=qnum(t&&t.src);if(!answered(si)||used[si])return null;used[si]=1;
+    var b=(t&&t.body);b=(Array.isArray(b)?b:[b]).map(function(x){return clip(x,200)}).filter(function(x){return x.length>10}).slice(0,3);
+    var ans=S.a[si];
+    var kw=((t&&t.keywords)||[]).map(function(k){return clip(k,10)}).filter(function(k){return k&&ans.indexOf(k)>=0}).slice(0,4);
+    return {src:si,when:clip(t&&t.when,12),title:clip(t&&t.title,20),headline:clip(t&&t.headline,34),deck:clip(t&&t.deck,56),body:b,keywords:kw,summary:clip(t&&t.summary,50),
+      motif:MOTIFS.indexOf(t&&t.motif)>=0?t.motif:MOTIFS[i%6]};
+  }).filter(function(t){return t&&t.title&&t.headline&&t.body.length});
+  if(tl.length<3)throw new Error('bad-full');
+  return {timeline:tl};
+}
+function sentences(s){return String(s).trim().split(/(?<=[.!?。])\s+/).filter(Boolean)}
+function frontFallback(){
+  var idx=[];for(var i=0;i<NQ;i++)if(answered(i))idx.push(i);
+  var lead=idx.slice(0,3).map(function(i){return QS[i].ch+'에 대해 '+nm()+' 님은 이렇게 말했다. "'+clip(S.a[i].trim(),100)+'"'});
+  if(!lead.length)lead=[nm()+' 님의 이야기는 아직 기록되지 않았다.'];
+  return normFront({headline:nm()+' 님의 이야기가 1면에 오르다',subhead:occ()+' 특집 인생 신문',lead:lead,quote:'',motif:'nature',caption:'소중한 기억 한 장',band:nm()+' 님, '+occ()+'을(를) 맞다',briefs:[],editorial:null});
+}
+function fullFallback(){
+  var pri=[0,1,2,3,4,6,5,7],tl=[];
+  var heads=['어린 시절의 한 장면','교실에서 시작된 이야기','시간 가는 줄 몰랐던 때','처음으로 용기를 내다','쉽지 않았던 시간','곁에 있던 사람들','가장 자랑스러운 순간','미래의 나에게'];
+  var whens=['어린 시절','학창 시절','빠져 있던 때','첫 도전','고비','소중한 사람','자랑스러운 때','앞으로'];
+  pri.forEach(function(i){
+    if(!answered(i)||tl.length>=6)return;
+    var ss=sentences(S.a[i]).slice(0,3);
+    tl.push({src:i,when:whens[i],title:QS[i].ch,headline:heads[i],deck:nm()+' 님이 직접 적은 이야기',body:ss,keywords:[],summary:'',motif:MOTIFS[i%6]});
+  });
+  tl.sort(function(a,b){return a.src-b.src});
+  return normFull({timeline:tl.map(function(t){return {src:'q'+(t.src+1),when:t.when,title:t.title,headline:t.headline,deck:t.deck,body:t.body,keywords:[],summary:'',motif:t.motif}})});
+}
+
+/* ---------- 화면 ---------- */
+function go(v){S.view=v;render();window.scrollTo(0,0)}
+function render(){if(S.view==='intro')viewIntro();else if(S.view==='q')viewQ();else if(S.view==='front')viewFront()}
+function reporter(){return '<svg class="reporter" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="34" fill="#ffd9a8" stroke="#2b2118" stroke-width="4"/><path d="M16 46 Q50 6 84 46 L84 36 Q50 -4 16 36Z" fill="#2f9e8f" stroke="#2b2118" stroke-width="4" stroke-linejoin="round"/><rect x="14" y="38" width="72" height="9" rx="4" fill="#2f9e8f" stroke="#2b2118" stroke-width="4"/><circle cx="38" cy="58" r="4.5" fill="#2b2118"/><circle cx="62" cy="58" r="4.5" fill="#2b2118"/><path d="M40 70 Q50 80 60 70" fill="none" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/><circle cx="29" cy="68" r="5" fill="#ffb4a2" opacity=".8"/><circle cx="71" cy="68" r="5" fill="#ffb4a2" opacity=".8"/></svg>'}
+function loadPhoto(file){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85))};im.onerror=function(){res(null)};im.src=fr.result};fr.onerror=function(){res(null)};fr.readAsDataURL(file)})}
+
+/* ----- 지면 조각 ----- */
+function dstr(){var d=new Date();return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()}
+function head(left,right){return '<div class="n-head"><div class="n-box">'+left+'</div><div class="n-mast"><span class="n-orn">✦ ✦ ✦</span>The Life Times</div><div class="n-box">'+right+'</div></div>'}
+function kv(rows){return '<div class="n-kv">'+rows.filter(function(r){return r[1]}).map(function(r){return '<div><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join('')+'</div>'}
+function photoHTML(motif,hue,sd,height,useUser){
+  var inner=(useUser&&S.photo)?'<img src="'+S.photo+'" alt="대표 사진">':scene(motif,hue,sd,false);
+  return '<div class="n-ph" style="height:'+height+'px">'+inner+'<i></i></div>';
+}
+function frontNP(){
+  var f=S.front,t=S.taste;
+  var nb=f.briefs.length;
+  var tasteRows=[['좋아하는 음식',t.food],['좋아하는 노래',t.song],['요즘 빠진 것',t.now]];
+  var hasTaste=tasteRows.some(function(r){return r[1]});
+  var qa=lastAns();
+  return '<div class="np front">'+
+   head('<small>📬 배달처</small><b>'+esc(nm())+' 님 앞</b>오늘의 호외','<small>SPECIAL EDITION</small><b>'+esc(occ())+'</b>기념호')+
+   '<div class="n-date"><span>Vol. I No. 1</span><span>'+dstr()+'</span><span>PRICE '+(S.paid?'PAID':'FREE')+'</span></div>'+
+   '<div class="n-title n-fit" data-fs="68"><h1>'+esc(f.headline)+'</h1><div class="n-deck">— '+esc(f.subhead||(nm()+' 님의 인생 1면'))+' —</div></div>'+
+   '<div class="n-main f">'+
+    '<div class="n-col"><h3 class="n-h3">이 사람의 이야기</h3><div class="n-fit n-txt" id="lead" data-fs="15.5">'+f.lead.map(function(p,i){return '<p contenteditable="true" spellcheck="false" data-i="'+i+'">'+esc(p)+'</p>'}).join('')+'</div></div>'+
+    '<div class="n-col">'+photoHTML(f.motif,32,seed(),270,true)+'<p class="n-cap">'+esc(f.caption||'')+'</p>'+
+      '<div class="n-pq n-fit fitq" data-fs="19" style="flex:1"><small>말씀 그대로</small><b>“'+esc(f.quote)+'”</b></div></div>'+
+    '<div class="n-col">'+
+      '<div class="n-boxb" style="flex:none"><div class="n-bh">📊 숫자로 보는 '+esc(nm())+'</div>'+kv([['태어난 해',S.birth?S.birth+'년':''],['자란 곳',S.home],['하는 일',S.job],['기념',occ()],['들려준 이야기',nans()+' / '+NQ+'편']])+'</div>'+
+      (hasTaste?'<div class="n-boxb" style="flex:none"><div class="n-bh">🍚 취향 한 줄</div>'+kv(tasteRows)+'</div>':'')+
+      '<div class="n-boxb" style="flex:1;display:flex;flex-direction:column"><div class="n-bh">💬 한 줄 인터뷰</div><div class="n-fit" data-fs="14" style="line-height:1.65;word-break:keep-all"><b>Q.</b> 미래의 나에게 한마디?<br><b>A.</b> '+esc(clip(answered(NQ-1)?S.a[NQ-1].trim():qa,70))+'</div></div>'+
+    '</div></div>'+
+   '<div class="n-band n-fit" data-fs="30">'+esc(f.band)+'</div>'+
+   '<div class="n-brief" style="--nb:'+nb+'">'+f.briefs.map(function(b){return '<div class="n-b"><span class="n-tag">'+esc(b.tag||QS[b.src].ch)+'</span><div class="n-ph">'+scene(b.motif,[30,350,20,200,45][b.src%5],seed()+'b'+b.src,false)+'<i></i></div><h4>'+esc(b.headline)+'</h4><div class="n-fit"><div>'+esc(b.body)+'</div></div></div>'}).join('')+'</div>'+
+   '<div class="n-low"><div class="n-edi"><h4>사설 · '+esc(f.editorial.title)+'</h4><div class="n-fit"><div>'+esc(f.editorial.body)+'</div></div></div>'+'</div>'+
+   '<div class="n-foot">축하합니다 ✦ 사랑합니다 ✦ 이 신문은 적어 주신 내용만으로 만들었습니다</div>'+
+   (S.paid?'':'<div class="n-wm"></div>')+'</div>';
+}
+function chapNP(i){
+  var tl=S.full.timeline,t=tl[i],n=tl.length,ans=S.a[t.src].trim();
+  var next=tl[i+1];
+  return '<div class="np chap">'+
+   head('<small>'+esc(t.when)+'판</small><b>'+esc(nm())+' 님</b>인생 연표','<small>연표</small><b>'+(i+1)+' / '+n+'</b>그 시절의 신문')+
+   '<div class="n-date"><span>Vol. I No. '+(i+2)+'</span><span>'+esc(t.when)+'</span><span>'+dstr()+'</span></div>'+
+   '<div class="n-title n-fit" data-fs="62"><h1>'+esc(t.headline)+'</h1>'+(t.deck?'<div class="n-deck">— '+esc(t.deck)+' —</div>':'')+'</div>'+
+   '<div class="n-main c">'+
+    '<div class="n-col"><h3 class="n-h3">그때의 이야기</h3><div class="n-fit n-txt" data-fs="16.5">'+t.body.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div></div>'+
+    '<div class="n-col">'+photoHTML(t.motif,[30,350,20,200,45,330][i%6],seed()+i,380,false)+'<p class="n-cap">'+esc(t.title)+'</p>'+
+      '<div class="n-pq n-fit fitq" data-fs="19" style="flex:1"><small>취재 노트 · 질문 '+(t.src+1)+'</small><b>“'+esc(clip(ans,120))+'”</b></div></div>'+
+    '<div class="n-col">'+
+      '<div class="n-boxb" style="flex:none"><div class="n-bh">📌 이 호의 정보</div>'+kv([['시기',t.when],['주인공',nm()],['질문',QS[t.src].ch],['기념',occ()]])+'</div>'+
+      (t.keywords.length?'<div class="n-boxb" style="flex:none"><div class="n-bh">🔑 이 시절의 단어</div><div class="n-chips">'+t.keywords.map(function(k){return '<span>'+esc(k)+'</span>'}).join('')+'</div></div>':'')+
+      '<div class="n-boxb" style="flex:1"><div class="n-bh">📝 한 줄 요약</div><div class="n-fit" data-fs="14" style="line-height:1.7;word-break:keep-all;font-weight:700">'+esc(t.summary||clip(t.deck||t.headline,50))+'</div></div>'+
+    '</div></div>'+
+   '<div class="n-band n-fit" data-fs="30">'+esc(t.title)+'</div>'+
+   '<div class="n-low three">'+
+     '<div class="n-note"><div class="n-bh">📷 그때의 장면</div>'+photoHTML(t.motif,[210,10,260,120,300,60][i%6],seed()+'x'+i,150,false)+'<p class="n-cap">'+esc(t.when)+', '+esc(nm())+' 님</p></div>'+
+     '<div class="n-note"><div class="n-bh">🗨️ 당시의 나는 (원문)</div><div class="n-fit" data-fs="14.5">'+esc(clip(ans,300))+'</div></div>'+
+     '<div class="n-note"><div class="n-bh">📮 다음 호 예고</div><div class="n-fit" data-fs="13" style="font-weight:700">'+(next?'다음 호 · '+esc(next.when)+'<br><span style="font-size:1.25em;font-weight:900">'+esc(next.headline)+'</span>':'다음 호는 아직 쓰이지 않았습니다.<br><span style="font-size:1.2em;font-weight:900">'+esc(nm())+' 님이 직접 쓰게 됩니다.</span>')+'</div></div>'+
+   '</div>'+
+   '<div class="n-foot">'+esc(nm())+' 님의 인생신문 ✦ '+(i+1)+' / '+n+'</div></div>';
+}
+function readHTML(kind,i){
+  var h='<div class="rd"><div class="rm">The Life Times</div>';
+  if(kind==='front'){
+    var f=S.front,t=S.taste;
+    h+='<div class="rdate"><span>Vol. I No. 1</span><span>'+dstr()+'</span><span>'+esc(nm())+' 님 앞</span></div><h1>'+esc(f.headline)+'</h1><div class="rdeck">— '+esc(f.subhead||'')+' —</div>'+
+     photoHTML(f.motif,32,seed(),210,true)+'<p style="font:italic 12px serif;text-align:center;margin:0 0 8px">'+esc(f.caption||'')+'</p>'+
+     f.lead.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+
+     '<div class="rq"><small>말씀 그대로</small>“'+esc(f.quote)+'”</div>'+
+     '<div class="rbox n-kv">'+[['태어난 해',S.birth?S.birth+'년':''],['자란 곳',S.home],['하는 일',S.job],['기념',occ()],['좋아하는 음식',t.food],['좋아하는 노래',t.song],['요즘 빠진 것',t.now]].filter(function(r){return r[1]}).map(function(r){return '<div><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join('')+'</div>'+
+     '<div class="rband">'+esc(f.band)+'</div>'+
+     f.briefs.map(function(b){return '<div class="rb"><span class="n-tag">'+esc(b.tag||QS[b.src].ch)+'</span><h4>'+esc(b.headline)+'</h4><p>'+esc(b.body)+'</p></div>'}).join('')+
+     '<h3>사설 · '+esc(f.editorial.title)+'</h3><p>'+esc(f.editorial.body)+'</p>';
+  }else{
+    var tl=S.full.timeline,c=tl[i],ans=S.a[c.src].trim();
+    h+='<div class="rdate"><span>Vol. I No. '+(i+2)+'</span><span>'+esc(c.when)+'</span><span>'+(i+1)+' / '+tl.length+'</span></div><h1>'+esc(c.headline)+'</h1>'+(c.deck?'<div class="rdeck">— '+esc(c.deck)+' —</div>':'')+
+     photoHTML(c.motif,[30,350,20,200,45,330][i%6],seed()+i,210,false)+'<p style="font:italic 12px serif;text-align:center;margin:0 0 8px">'+esc(c.title)+'</p>'+
+     c.body.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+
+     '<div class="rq"><small>취재 노트 · 질문 '+(c.src+1)+'</small>“'+esc(clip(ans,160))+'”</div>'+
+     (c.keywords.length?'<div class="n-chips" style="margin:8px 0">'+c.keywords.map(function(k){return '<span>'+esc(k)+'</span>'}).join('')+'</div>':'')+
+     '<div class="rband">'+esc(c.summary||c.title)+'</div>'+
+     '<p style="font:700 13px serif;text-align:center">'+(tl[i+1]?'다음 호 · '+esc(tl[i+1].when)+' — '+esc(tl[i+1].headline):'다음 호는 '+esc(nm())+' 님이 직접 쓰게 됩니다.')+'</p>';
+  }
+  return h+'</div>';
+}
+function paperOf(kind,i){
+  if(S.read)return readHTML(kind,i);
+  return wrap(kind==='front'?frontNP().replace('class="np front"','class="np front drop"'):chapNP(i));
+}
+function wrap(np){return '<div class="npbox"><div class="npfit">'+np+'</div></div>'}
+function fit(){
+  document.querySelectorAll('.npbox').forEach(function(bx){
+    var np=bx.querySelector('.np'),ff=bx.querySelector('.npfit');if(!np)return;
+    var avail=bx.clientWidth-52;if(avail<50)return;
+    var k=S.zoom?1:Math.min(1,Math.max(.2,avail/1000));
+    ff.style.width=(1000*k)+'px';ff.style.height=(1450*k)+'px';np.style.transform='scale('+k+')';
+  });
+}
+function shrinkW(root){(root||document).querySelectorAll('.n-mast').forEach(function(el){var fs=84,g=0;el.style.fontSize=fs+'px';while(el.scrollWidth>el.clientWidth+1&&fs>40&&g++<60){fs-=2;el.style.fontSize=fs+'px'}})}
+function shrink(root){shrinkW(root);
+  (root||document).querySelectorAll('.n-fit').forEach(function(el){
+    var base=parseFloat(el.dataset.fs)||parseFloat(getComputedStyle(el).fontSize);
+    var fs=base;el.style.fontSize=fs+'px';
+    var g=0;while(el.scrollHeight>el.clientHeight+1&&fs>11&&g++<80){fs-=.5;el.style.fontSize=fs+'px'}
+  });
+}
+function relayout(){fit();shrink()}
+window.addEventListener('resize',function(){fit()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){relayout()});
+
+function sampleFront(){return {headline:'골목의 카메라 소녀, 서른 살의 1면에 서다',subhead:'겁먹어도 일단 셔터를 누르는 사람',
+  lead:['대전 은행동 골목에서 자란 정서윤 님은 아버지의 필름 카메라를 몰래 만지다 혼난 일을 가장 선명한 기억으로 꼽았다.','중학교 방송반에서 사진을 맡았던 그는 점심시간마다 현상한 사진을 복도에 붙였고, 그때 처음 자신의 일이 자랑스러웠다고 했다.','스물네 살에는 친구 작업실 벽을 빌려 첫 전시를 열었다. 개막날 관객은 열 명이 되지 않았지만 그는 끝까지 자리를 지켰다.'],
+  quote:'지금처럼 겁먹어도 일단 셔터를 누르는 사람이면 좋겠어.',motif:'city',caption:'대전 은행동 골목',band:'독립출판 사진집 300부, 두 달 만에 완판',
+  briefs:[{tag:'학창',headline:'복도에 붙은 사진들',body:'방송반 사진 담당이던 시절, 현상한 사진을 복도에 붙이면 친구들이 줄을 서서 구경했다.',src:'q2',motif:'crowd'},
+   {tag:'취미',headline:'가방 속 카메라 두 대',body:'주말마다 시장과 골목을 돌며 필름을 찍었고, 한 롤이 현상돼 나오는 순간이 가장 설렜다.',src:'q3',motif:'city'},
+   {tag:'고비',headline:'반년의 쉼표',body:'첫 회사에서 지쳐 카메라를 들지 못했다. 어머니의 김치볶음밥이 다시 시작하는 계기였다.',src:'q5',motif:'sky'},
+   {tag:'자랑',headline:'모르는 이의 후기',body:'독립출판으로 낸 사진집이 두 달 만에 다 나갔고, 낯선 이의 후기가 하루를 웃게 했다.',src:'q7',motif:'nature'}],
+  editorial:{title:'셔터를 누르는 용기',body:'정서윤 님의 이야기는 큰 성공담이 아니다. 열 명이 와도 끝까지 서 있었고, 지쳐도 다시 카메라를 들었다는 작은 사실들이 모여 한 사람의 길이 되었다. 오늘 이 지면은 그 길의 서른 번째 해를 기록한다.'}}}
+function sampleFull(){return {timeline:[{src:0,when:'어린 시절',title:'은행동 골목',headline:'아버지의 카메라, 호기심의 시작',deck:'골목에서 자란 아이의 기억',body:['대전 은행동 골목에서 자랐다고 했다. 동네 문방구 앞 오락기 소리가 지금도 귀에 남아 있다.','가장 선명한 기억은 아버지의 필름 카메라를 몰래 만지다 혼난 일이다.','그 카메라가 이후 이야기의 시작점이 되었는지는 본인만 알 것이다.'],keywords:['은행동','필름 카메라','문방구'],summary:'혼난 기억이 가장 선명한 첫 장면',motif:'city'}]}}
+function withDemo(fn){
+  var keep={name:S.name,birth:S.birth,home:S.home,job:S.job,occ:S.occ,a:S.a,photo:S.photo,paid:S.paid,front:S.front,full:S.full,taste:S.taste};
+  S.name=DEMO.name;S.birth=DEMO.birth;S.home=DEMO.home;S.job=DEMO.job;S.occ=DEMO.occ;S.a=DEMO.a.slice();S.photo=null;S.paid=true;S.taste=DEMO.taste;
+  S.front=normFront(sampleFront());S.full=sampleFull();
+  var h=fn();
+  S.name=keep.name;S.birth=keep.birth;S.home=keep.home;S.job=keep.job;S.occ=keep.occ;S.a=keep.a;S.photo=keep.photo;S.paid=keep.paid;S.front=keep.front;S.full=keep.full;S.taste=keep.taste;
+  return h.replace(/id="lead"/g,'').replace(/contenteditable="true"/g,'');
+}
+function viewIntro(){
+  var stage='<div class="stage" aria-hidden="true"><div class="sample back">'+withDemo(function(){return chapNP(0).replace('<div class="n-wm"></div>','')})+'</div><div class="sample">'+withDemo(function(){return frontNP()})+'</div></div>';
+  app.innerHTML='<div class="hero2"><div class="hcol">'+
+   '<div class="center"><span class="tag">📬 오늘의 호외: 나</span></div>'+
+   '<h1 class="h1">내 인생을<br><em>신문으로 받아보세요</em></h1>'+
+   '<p class="lead">AI 기자가 나를 인터뷰하고, 내 이야기로 신문 한 부를 만들어 우편함에 넣어 드려요.<br>적어 주신 내용만 담고, 없던 이야기는 지어내지 않아요.</p>'+
+   '<div class="card">'+
+    '<div class="qprof"><div><label class="f" style="margin-top:0">이름 <small>필수</small></label><input type="text" id="name" maxlength="12" placeholder="예) 정서윤" value="'+esc(S.name)+'"></div>'+
+    '<div><label class="f" style="margin-top:0">태어난 해</label><input type="text" id="birth" maxlength="4" inputmode="numeric" placeholder="예) 1996" value="'+esc(S.birth)+'"></div>'+
+    '<div><label class="f">자란 곳</label><input type="text" id="hm" maxlength="12" placeholder="예) 대전" value="'+esc(S.home)+'"></div>'+
+    '<div><label class="f">지금 하는 일</label><input type="text" id="job" maxlength="16" placeholder="예) 디자이너, 대학생" value="'+esc(S.job)+'"></div></div>'+
+    '<label class="f">무엇을 기념하나요? <small>직접 적어요</small></label><input type="text" id="occ" maxlength="14" placeholder="예) 졸업, 서른 살, 첫 출근, 퇴사" value="'+esc(S.occ)+'">'+
+    '<label class="f">대표 사진 <small>선택 · 1면에 실려요</small></label>'+
+    '<div class="row"><div class="pp" id="pp">'+(S.photo?'<img src="'+S.photo+'" alt="">':'📷')+'</div><input type="file" id="file" accept="image/*" style="font-size:13px;max-width:210px"></div>'+
+    '<div class="row" style="margin-top:22px"><button class="btn red" id="start">인터뷰 시작 →</button><button class="btn ghost" id="demo">✨ 예시로 보기</button></div>'+
+    '<p class="hintx">질문은 8개예요. 3개만 답해도 1면이 나와요.</p>'+
+   '</div></div>'+stage+'</div>';
+  $('#file').onchange=async function(){var f=this.files&&this.files[0];if(!f)return;var d=await loadPhoto(f);if(d){S.photo=d;$('#pp').innerHTML='<img src="'+d+'" alt="">'}else toast('사진을 읽지 못했어요')};
+  $('#start').onclick=function(){readIntro();if(!S.name){toast('이름을 적어 주세요');$('#name').focus();return}S.qi=0;go('q')};
+  $('#demo').onclick=function(){S.name=DEMO.name;S.birth=DEMO.birth;S.home=DEMO.home;S.job=DEMO.job;S.occ=DEMO.occ;S.a=DEMO.a.slice();S.taste=JSON.parse(JSON.stringify(DEMO.taste));S.qi=0;toast('예시 답변이 채워졌어요. 그대로 넘겨 보세요');go('q')};
+  fit();shrink();
+}
+function readIntro(){var g=function(i){var e=$('#'+i);return e?e.value.trim():''};S.name=g('name');S.birth=g('birth').replace(/\D/g,'').slice(0,4);S.home=g('hm');S.job=g('job');S.occ=g('occ')}
+function meterHTML(){var n=nans();return '<div class="meter"><span>재료 '+n+' / '+NQ+'</span><div class="mbar"><i style="width:'+Math.round(n/NQ*100)+'%"></i></div><span>'+(n<3?'3개부터 만들 수 있어요':(n<6?'좋아요! 더 적으면 지면이 풍성해져요':'지면이 가득 찰 거예요'))+'</span></div>'}
+var QC=['#f3b63f','#9fd9cf','#ffb4a2','#c9dcff','#d7c7ff','#ffd9a8','#bfe8a5','#ffc2dd','#f3b63f'];
+function qsteps(){return '<div class="qsteps">'+QS.map(function(q,i){return '<i class="'+(i<S.qi?'d':(i===S.qi?'c':''))+'">'+(i<S.qi?'✓':q.emoji)+'</i>'}).concat(['<i class="'+(S.qi>=NQ?'c':'')+'">🍚</i>']).join('')+'</div>'}
+function viewQ(){
+  if(S.qi>=NQ){
+    app.innerHTML='<div class="narrow">'+qsteps()+'<div class="qcard" style="--qc:'+QC[8]+'"><div class="qband"><div class="em">🍚</div><div><div class="no">마지막 · 선택</div><div class="ch">나의 취향 한 줄</div></div></div><div class="qbody">'+
+     '<div class="qask">'+reporter()+'<div class="qb">마지막이에요! 취향도 한 줄씩 알려 주세요</div></div>'+
+     '<label class="f">좋아하는 음식</label><input type="text" id="t1" maxlength="30" placeholder="예) 어머니표 김치볶음밥" value="'+esc(S.taste.food)+'">'+
+     '<label class="f">좋아하는 노래 · 분위기</label><input type="text" id="t2" maxlength="30" placeholder="예) 비 오는 날 듣는 재즈" value="'+esc(S.taste.song)+'">'+
+     '<label class="f">요즘 빠진 것</label><input type="text" id="t3" maxlength="30" placeholder="예) 골목 사진, 드립 커피" value="'+esc(S.taste.now)+'">'+
+     '<p class="hintb">비워 두면 1면에 이 칸이 빠져요.</p>'+meterHTML()+'</div>'+
+     '<div class="qnav"><button class="btn ghost" id="prev">←</button><button class="btn red" id="next">신문 받아보기 📬</button></div></div></div>';
+    var keepT=function(){S.taste={food:$('#t1').value.trim(),song:$('#t2').value.trim(),now:$('#t3').value.trim()}};
+    $('#prev').onclick=function(){keepT();S.qi=NQ-1;viewQ()};
+    $('#next').onclick=function(){keepT();make()};
+    return;
+  }
+  var q=QS[S.qi];
+  app.innerHTML='<div class="narrow">'+qsteps()+
+   '<div class="qcard" style="--qc:'+QC[S.qi]+'"><div class="qband"><div class="em">'+q.emoji+'</div><div><div class="no">질문 '+(S.qi+1)+' / '+NQ+'</div><div class="ch">'+esc(q.ch)+'</div></div></div>'+
+   '<div class="qbody"><div class="qask">'+reporter()+'<div class="qb">'+esc(q.t)+'</div></div>'+
+   '<div class="pad"><textarea id="ans" maxlength="600" placeholder="편하게 적어 주세요. 짧아도 괜찮고, 건너뛰어도 돼요.">'+esc(S.a[S.qi])+'</textarea><span class="cnt" id="cnt"></span></div>'+
+   '<p class="hintb">💡 '+esc(q.hint)+'</p>'+
+   '<div class="stk">'+q.chips.map(function(c){return '<button data-c="'+esc(c)+'">'+esc(c.trim())+'…</button>'}).join('')+'</div>'+
+   '<div id="mt">'+meterHTML()+'</div></div>'+
+   '<div class="qnav"><button class="btn ghost" id="prev"'+(S.qi===0?' style="visibility:hidden"':'')+'>←</button>'+
+   '<button class="btn teal" id="next">'+(S.a[S.qi].trim()?'다음 →':'건너뛰기 →')+'</button></div></div></div>';
+  var ta=$('#ans');
+  app.querySelectorAll('.stk button[data-c]').forEach(function(b){b.onclick=function(){ta.value=(ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value)+b.dataset.c;ta.focus();upd()}});
+  var keep=function(){S.a[S.qi]=ta.value.trim().slice(0,600)};
+  var upd=function(){keep();$('#cnt').textContent=ta.value.length+' / 600';$('#mt').innerHTML=meterHTML();$('#next').textContent=S.a[S.qi].trim()?'다음 →':'건너뛰기 →'};
+  ta.oninput=upd;$('#cnt').textContent=ta.value.length+' / 600';
+  $('#prev').onclick=function(){keep();S.qi--;viewQ()};
+  $('#next').onclick=function(){keep();S.qi++;viewQ()};
+}
+var gt=null;
+function genUI(title,steps,into){
+  var h='<div class="card gen"><div class="press">🖨️</div><h2>'+title+'</h2><div class="bar"><i id="bar"></i></div><p id="gs" style="margin:0;opacity:.75">'+steps[0]+'</p></div>';
+  if(into)into.innerHTML=h;else app.innerHTML='<div class="narrow">'+h+'</div>';
+  var i=0;clearInterval(gt);gt=setInterval(function(){i++;var b=$('#bar'),s=$('#gs');if(!b){clearInterval(gt);return}b.style.width=Math.min(92,8+i*20)+'%';if(s)s.textContent=steps[Math.min(i,steps.length-1)]},1300);
+}
+function genDone(){clearInterval(gt);var b=$('#bar');if(b)b.style.width='100%'}
+async function make(){
+  if(nans()<3){toast('질문 3개 이상 답해 주세요 ('+nans()+'/3)');S.qi=0;viewQ();return}
+  S.view='gen';S.front=null;S.full=null;S.paid=false;S.calls=0;S.mode='ai';S.ev=0;S.zoom=false;window.scrollTo(0,0);
+  genUI('내 신문을 인쇄하고 있어요',['인터뷰 내용을 정리하는 중…','기사를 쓰는 중…','지면을 조판하는 중…','우편함으로 배달하는 중…']);
+  var t0=Date.now();
+  try{S.front=normFront(await ai(frontPrompt()))}catch(e){S.mode='offline';S.front=frontFallback()}
+  var w=3600-(Date.now()-t0);if(w>0)await new Promise(function(r){setTimeout(r,w)});
+  genDone();setTimeout(function(){go('front')},300);
+}
+function stripHTML(){
+  var items=S.full?S.full.timeline:[{when:'어린 시절'},{when:'학창 시절'},{when:'푹 빠진 때'},{when:'고비'},{when:'자랑스러운 때'},{when:'앞으로'}];
+  return '<div class="sec-t noprint">📜 인생 연표<small>'+(S.full?'눌러서 그 시절의 신문을 펼쳐 보세요':'결제하면 시기별 신문이 열려요')+'</small></div>'+
+   '<div class="tlbar noprint" id="tlbar">'+items.map(function(x,i){
+     return '<button class="tn'+(S.full?(S.ev===i?' on':''):' tlk')+'" data-i="'+i+'"><div class="dot">'+(S.full?(i+1):'🔒')+'</div><span class="lb">'+esc(x.when)+'</span><h5>'+(S.full?esc(x.title):'██████')+'</h5></button>'}).join('')+'</div>';
+}
+function belowHTML(){
+  if(!S.paid)return stripHTML()+'<div class="center noprint" style="margin-top:4px"><button class="btn red" id="open">전체 신문 열기 · '+TIERS[0].p.toLocaleString('ko-KR')+'원</button></div>';
+  if(!S.full)return '<div id="genslot"></div>';
+  return stripHTML()+'<div id="viewer">'+paperOf('chap',S.ev)+'</div><div class="vnav noprint"><button class="btn ghost" id="vprev">◀ 이전 신문</button><span>'+(S.ev+1)+' / '+S.full.timeline.length+'</span><button class="btn ghost" id="vnext">다음 신문 ▶</button></div>';
+}
+function viewFront(){
+  app.innerHTML='<div class="arrive noprint"><span class="mb">📬</span><span>배달 완료! 오늘의 호외가 도착했어요</span></div>'+
+   paperOf('front')+
+   '<div class="tools noprint"><button class="btn ghost" id="mode">'+(S.read?'🗞️ 신문 지면으로 보기':'📖 읽기 모드')+'</button>'+(S.read?'':'<button class="btn ghost" id="zoom">'+(S.zoom?'🔎 화면에 맞추기':'🔎 크게 보기')+'</button>')+'<button class="btn ghost" id="redo">↺ 답변 고치기</button>'+(S.paid?'<button class="btn teal" id="pdf">⬇ PDF로 저장 (A3)</button>':'')+'</div>'+
+   (S.mode==='offline'?'<p class="center hintx noprint">AI 연결 없이 적어 주신 답변을 그대로 엮었어요</p>':'')+
+   '<div id="below">'+belowHTML()+'</div>'+
+   '<div class="mem noprint">AI 호출 '+S.calls+'회 · 무료 1면 = 1회, 결제 후 연표 신문 = +1회</div>';
+  bindFront();relayout();
+  if(S.paid&&!S.full)buildFull();
+}
+function bindFront(){
+  var l=$('#lead');if(l)l.addEventListener('input',function(e){var p=e.target.closest('p[data-i]');if(p)S.front.lead[+p.dataset.i]=p.textContent});
+  $('#redo').onclick=function(){S.qi=0;go('q')};
+  $('#mode').onclick=function(){S.read=!S.read;viewFront()};
+  var zb=$('#zoom');if(zb)zb.onclick=function(){S.zoom=!S.zoom;this.textContent=S.zoom?'🔎 화면에 맞추기':'🔎 크게 보기';fit()};
+  var o=$('#open');if(o)o.onclick=openPay;
+  var p=$('#pdf');if(p)p.onclick=printAll;
+  var bar=$('#tlbar');
+  if(bar)bar.onclick=function(e){var b=e.target.closest('.tn');if(!b)return;if(!S.full){openPay();return}showEv(+b.dataset.i)};
+  var pv=$('#vprev'),nx=$('#vnext');
+  if(pv)pv.onclick=function(){showEv((S.ev+S.full.timeline.length-1)%S.full.timeline.length)};
+  if(nx)nx.onclick=function(){showEv((S.ev+1)%S.full.timeline.length)};
+}
+function printAll(){
+  var h=frontNP();if(S.full)S.full.timeline.forEach(function(_,i){h+=chapNP(i)});
+  var pa=$('#printall');pa.innerHTML=h;pa.querySelectorAll('.np').forEach(function(n){n.style.transform='none'});
+  shrink(pa);
+  try{window.print()}catch(e){toast('인쇄 창을 열 수 없어요')}
+}
+function showEv(i){
+  S.ev=i;var v=$('#viewer');if(!v)return;
+  v.innerHTML=paperOf('chap',i);
+  document.querySelectorAll('.tn').forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)});
+  var vn=document.querySelector('.vnav span');if(vn)vn.textContent=(i+1)+' / '+S.full.timeline.length;
+  var tn=document.querySelector('.tn[data-i="'+i+'"]');if(tn&&tn.scrollIntoView)tn.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  relayout();
+}
+async function buildFull(){
+  genUI('시기별 신문을 인쇄하는 중이에요',['연표를 짜는 중…','신문을 한 부씩 쓰는 중…','인쇄하는 중…'],$('#genslot'));
+  var t0=Date.now();
+  try{S.full=normFull(await ai(fullPrompt()))}catch(e){S.full=fullFallback();if(S.mode==='ai')S.mode='offline'}
+  var w=2600-(Date.now()-t0);if(w>0)await new Promise(function(r){setTimeout(r,w)});
+  genDone();S.ev=0;
+  if(S.view==='front'){var b=$('#below');if(b){b.innerHTML=belowHTML();bindFront();relayout()}}
+}
+function openPay(){
+  var ov=document.createElement('div');ov.className='ov';
+  var T=TIERS[0];
+  ov.innerHTML='<div class="modal"><h3>전체 신문 열기</h3><p style="margin:0;opacity:.8">'+esc(nm())+' 님의 인생 연표 신문을 모두 펼쳐 봐요</p>'+
+    '<div class="tier on" style="margin:14px 0;cursor:default"><div><b>'+T.n+'</b><span>'+T.d+'</span></div><span class="p">'+T.p.toLocaleString('ko-KR')+T.u+'</span></div>'+
+    '<div class="row" style="justify-content:flex-end"><button class="btn ghost" id="cx">닫기</button><button class="btn red" id="pay">결제하기 (시연)</button></div>'+
+    '<p class="fine">시연용 화면이에요. 실제 결제는 일어나지 않고, 가격은 가설이에요.</p></div>';
+  document.body.appendChild(ov);
+  ov.onclick=function(e){
+    if(e.target.id==='cx'||e.target===ov){ov.remove();return}
+    if(e.target.id==='pay'){S.paid=true;ov.remove();viewFront();setTimeout(function(){var b=$('#below');if(b)window.scrollTo({top:b.getBoundingClientRect().top+window.scrollY-60,behavior:'smooth'})},50)}
+  };
+}
+$('#home').onclick=function(){S.view='intro';render();window.scrollTo(0,0)};
+(async function(){try{SAMPLE=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){SAMPLE=null}render()})();
+window.__S=S;
+})();
+</script>
+</body>
+</html>
